@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>大数据期末复习答题</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel" aria-label="答题导航">
+        <div class="brand">
+          <div class="brand-mark">BD</div>
+          <div>
+            <h1>大数据期末复习</h1>
+            <p>58 题 · 自动判分 · 错题复盘</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span id="answeredCount">0</span>
+            <small>已答</small>
+          </div>
+          <div>
+            <span id="accuracy">0%</span>
+            <small>正确率</small>
+          </div>
+          <div>
+            <span id="wrongCount">0</span>
+            <small>错题</small>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar"></div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="题目筛选">
+          <button class="filter active" data-filter="all">全部</button>
+          <button class="filter" data-filter="unanswered">未答</button>
+          <button class="filter" data-filter="wrong">错题</button>
+          <button class="filter" data-filter="multiple">多选</button>
+          <button class="filter" data-filter="judge">判断</button>
+        </div>
+
+        <div class="side-actions">
+          <button id="submitAnsweredBtn" class="accent wide" type="button">提交已答</button>
+          <button id="shuffleBtn" type="button">随机练习</button>
+          <button id="resetBtn" type="button">重置记录</button>
+        </div>
+        <div id="batchMessage" class="batch-message" aria-live="polite"></div>
+
+        <div id="questionList" class="question-list" aria-label="题号列表"></div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <div id="questionMeta" class="question-meta"></div>
+            <h2 id="questionTitle">题目</h2>
+          </div>
+          <div id="typePill" class="type-pill"></div>
+        </header>
+
+        <section class="question-stage" aria-label="题面">
+          <img id="questionImage" alt="题目截图" />
+        </section>
+
+        <section class="answer-panel" aria-label="作答区">
+          <div>
+            <h3>选择答案</h3>
+            <p id="choiceHint">单选题请选择一个选项，多选题可选择多个选项。</p>
+          </div>
+          <div id="choices" class="choices"></div>
+          <div class="answer-actions">
+            <button id="submitBtn" class="primary" type="button">提交并判分</button>
+            <button id="retryBtn" type="button">重新作答</button>
+            <button id="prevBtn" type="button">上一题</button>
+            <button id="nextBtn" type="button">下一题</button>
+          </div>
+          <div id="resultBox" class="result-box" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="quiz-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
